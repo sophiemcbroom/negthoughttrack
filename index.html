@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thought Tracker</title>
+
+  <!-- Chart.js MUST load before script.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #f9f9f9;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    button {
+      padding: 10px 16px;
+      margin: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #formSection {
+      margin-top: 20px;
+      padding: 15px;
+      background: white;
+      border-radius: 6px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+
+    textarea, input {
+      width: 100%;
+      margin-top: 5px;
+      margin-bottom: 15px;
+      padding: 8px;
+      box-sizing: border-box;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      background: white;
+      margin-bottom: 10px;
+      padding: 10px;
+      border-radius: 6px;
+      box-shadow: 0 0 4px rgba(0,0,0,0.1);
+    }
+
+    /* Fixed-height wrapper prevents the chart from making the page infinitely tall */
+    #dotChartWrap {
+      background: white;
+      border-radius: 6px;
+      box-shadow: 0 0 4px rgba(0,0,0,0.1);
+      padding: 10px;
+      margin-bottom: 20px;
+      position: relative;
+      height: 280px;
+      width: 100%;
+      overflow: hidden;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Thought Tracker</h1>
+
+  <p>How intense is the thought right now?</p>
+
+  <button id="severeBtn">Severe</button>
+  <button id="moderateBtn">Moderate</button>
+  <button id="mildBtn">Mild</button>
+
+  <div id="formSection" style="display:none;">
+    <h3>Quick Check-In</h3>
+
+    <label for="drinking">Have you been drinking?</label>
+    <input id="drinking" placeholder="Yes / No / Amount" />
+
+    <label for="period">Days since last period:</label>
+    <input id="period" type="number" />
+
+    <label for="notes">Notes:</label>
+    <textarea id="notes" rows="3"></textarea>
+
+    <button id="submitEntry">Save Entry</button>
+  </div>
+
+  <h2>Dot Plot (thoughts per day)</h2>
+  <div id="dotChartWrap">
+    <canvas id="dotChart"></canvas>
+  </div>
+
+  <h2>Past Entries</h2>
+  <ul id="entries"></ul>
+
+  <script src="script.js"></script>
+</body>
+</html>
